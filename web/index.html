@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كل عام وأنتم بخير 2027</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2b0909 0%, #5c1616 50%, #2b0909 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      max-width: 450px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .card-image {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .audio-section {
+      padding: 20px;
+      background: rgba(20, 5, 5, 0.65);
+    }
+
+    .play-btn {
+      background: linear-gradient(45deg, #c59d5f, #e5c48c);
+      color: #2b0909;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(197, 157, 95, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    .play-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      margin-top: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c59d5f, #f3d8a3);
+      border-radius: 10px;
+      transition: width 0.1s linear;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- تأكد أن اسم ملف الصورة مطابق لما في مجلدك -->
+    <img src="image_54b0ae.jpg" alt="تهنئة 2027" class="card-image">
+
+    <div class="audio-section">
+      <!-- تأكد أن اسم ملف الصوت مطابق لما في مجلدك -->
+      <audio id="greetingAudio" src="1219.WAV" preload="auto"></audio>
+
+      <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+        <svg id="playIcon" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span id="btnText">تشغيل رسالة التهنئة</span>
+      </button>
+
+      <div class="progress-container" onclick="seekAudio(event)">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="hint">اضغط على الزر للاستماع إلى الصوت</div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('greetingAudio');
+    const playBtn = document.getElementById('playBtn');
+    const btnText = document.getElementById('btnText');
+    const playIcon = document.getElementById('playIcon');
+    const progressBar = document.getElementById('progressBar');
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        btnText.textContent = 'إيقاف مؤقت';
+        playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      } else {
+        audio.pause();
+        btnText.textContent = 'تشغيل رسالة التهنئة';
+        playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const progressPercent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      btnText.textContent = 'إعادة التشغيل';
+      playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      progressBar.style.width = '0%';
+    });
+
+    function seekAudio(event) {
+      const container = event.currentTarget;
+      const clickX = event.offsetX;
+      const width = container.clientWidth;
+      if (audio.duration) {
+        audio.currentTime = (clickX / width) * audio.duration;
+      }
+    }
+  </script>
+
+</body>
+</html>
